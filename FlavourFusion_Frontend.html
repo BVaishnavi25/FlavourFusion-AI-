@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlavourFusion AI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{background:#f7f2ea;color:#222}
+nav{position:sticky;top:0;background:#faf7f1;border-bottom:1px solid #e5e5e5;padding:18px 60px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;color:#f97316}
+.menu a{margin:0 14px;text-decoration:none;color:#333;cursor:pointer}
+.btn{background:#f97316;color:#fff;padding:12px 22px;border:none;border-radius:30px;cursor:pointer}
+.page{display:none}
+.active{display:block}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:70px 8%}
+.hero h1{font-size:64px;line-height:1}
+.green{color:#22c55e}
+.hero img{width:100%;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.section{padding:70px 8%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,.06)}
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.recipe img{width:100%;height:220px;object-fit:cover;border-radius:14px}
+.footer{background:#111;color:#fff;padding:40px;text-align:center}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0}
+.dashboard{display:grid;grid-template-columns:260px 1fr;gap:25px}
+.sidebar{background:#fff;padding:20px;border-radius:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.stat{background:#fff;padding:20px;border-radius:15px}
+@media(max-width:900px){.hero,.dashboard{grid-template-columns:1fr}.hero h1{font-size:42px}.stats{grid-template-columns:1fr 1fr}}
+
+.step{
+display:flex;
+gap:20px;
+align-items:flex-start;
+margin:30px 0;
+}
+.circle{
+width:40px;
+height:40px;
+background:#1f2d24;
+color:white;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+flex-shrink:0;
+}
+.scale-btn{
+width:40px;
+height:40px;
+border-radius:50%;
+border:1px solid #ddd;
+background:white;
+cursor:pointer;
+margin-left:10px;
+}
+.activeScale{
+background:#7d8d54;
+color:white;
+border:none;
+}
+.clickable{
+cursor:pointer;
+transition:.3s;
+}
+.clickable:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">FlavourFusion AI</div>
+<div class="menu">
+<a onclick="show('home')">Home</a>
+<a onclick="show('generator')">Generator</a>
+<a onclick="show('cookbook')">My Cookbook</a>
+<a onclick="show('pricing')">Pricing</a>
+<a onclick="show('login')">Login</a>
+</div>
+<button class="btn">Get Started</button>
+</nav>
+<div id="home" class="page active">
+<section class="hero">
+<div>
+<p style="color:#22c55e;font-weight:700">AI RECIPE GENERATOR</p>
+<h1>Turn Your Ingredients Into <span class="green">Masterpiece</span> Meals</h1>
+<p style="margin:20px 0">AI crafts personalized recipes from your ingredients, preferences and dietary needs.</p>
+<button class="btn" onclick="show('generator')">Generate My Recipe</button>
+</div>
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200">
+</section>
+<section class="section">
+<h2 style="text-align:center;font-size:48px">Cook Smarter in <span class="green">3 Steps</span></h2>
+<div class="cards" style="margin-top:30px">
+<div class="card"><h3>01 Add Ingredients</h3><p>Type what's available in your kitchen.</p></div>
+<div class="card"><h3>02 Set Preferences</h3><p>Select cuisine, difficulty and restrictions.</p></div>
+<div class="card"><h3>03 Get Recipe</h3><p>Receive a complete recipe instantly.</p></div>
+</div>
+</section>
+<section class="section">
+<h2>Recipes Loved by Our <span class="green">Community</span></h2>
+<div class="recipe-grid" style="margin-top:20px">
+<div class="card recipe clickable"
+onclick="openRecipe(
+'Creamy Carbonara',
+'Classic Italian pasta with eggs, parmesan and pancetta.',
+'25 min',
+'2 servings',
+'650 kcal',
+`
+Ingredients:
+• 200g spaghetti
+• 100g pancetta
+• 2 eggs
+• 50g parmesan cheese
+• Black pepper
+
+Steps:
+1. Cook spaghetti in salted boiling water.
+2. Fry pancetta until crispy.
+3. Beat eggs with parmesan cheese.
+4. Drain pasta and mix with pancetta.
+5. Remove from heat and stir in egg mixture.
+6. Add black pepper and serve immediately.
+`)">
+<img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=900">
+<h3>Creamy Carbonara</h3>
+</div>
+<div class="card recipe clickable"
+onclick="openRecipe(
+'Thai Basil Chicken',
+'Authentic Thai street food favorite.',
+'20 min',
+'3 servings',
+'500 kcal',
+`
+Ingredients:
+• 250g chicken breast
+• 2 cloves garlic
+• 1 chilli
+• 1 cup basil leaves
+• 2 tbsp soy sauce
+• 1 tbsp oyster sauce
+
+Steps:
+1. Mince garlic and chilli.
+2. Stir fry garlic until fragrant.
+3. Add chicken and cook thoroughly.
+4. Mix soy sauce and oyster sauce.
+5. Add basil leaves and toss quickly.
+6. Serve with steamed rice.
+`)">
+<img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=900">
+<h3>Thai Basil Chicken</h3>
+</div>
+
+<div class="card recipe clickable"
+onclick="openRecipe(
+'Avocado Toast',
+'Healthy breakfast loaded with nutrients.',
+'10 min',
+'1 serving',
+'300 kcal',
+`
+Ingredients:
+• 2 slices bread
+• 1 ripe avocado
+• Salt
+• Black pepper
+• Lemon juice
+
+Steps:
+1. Toast bread slices.
+2. Mash avocado in a bowl.
+3. Add lemon juice, salt and pepper.
+4. Spread mixture over toast.
+5. Garnish and serve immediately.
+`)">
+<img src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=900">
+<h3>Avocado Toast</h3>
+</div></div>
+</section>
+</div>
+<div id="generator" class="page section">
+<h1 style="margin-bottom:20px">AI Recipe Generator</h1>
+<div class="card" id="generatorForm">
+<input id="ingredients" placeholder="Enter ingredients (e.g. Chicken, Spinach, Garlic)">
+<div class="cards">
+<input placeholder="Cooking Time">
+<input placeholder="Servings">
+<select>
+<option>Indian</option>
+<option>Italian</option>
+<option>Mexican</option>
+<option>Thai</option>
+<option>Japanese</option>
+</select>
+<select>
+<option>Easy</option>
+<option>Medium</option>
+<option>Hard</option>
+</select>
+<select>
+<option>No Restriction</option>
+<option>Vegetarian</option>
+<option>Vegan</option>
+<option>Gluten Free</option>
+<option>Keto</option>
+<option>Nut Free</option>
+</select>
+</div>
+<button class="btn" onclick="generateRecipe()">Generate Recipe</button>
+</div>
+<div id="recipeResult" style="display:none;margin-top:40px">
+<div class="card" style="padding:40px">
+<span style="background:#c89c2c;color:#fff;padding:8px 16px;border-radius:30px;font-size:12px;font-weight:700">
+VEGETARIAN
+</span>
+<h1 style="margin-top:20px;font-size:48px" id="recipeTitle">
+Garlic Spinach Delight
+</h1>
+<p style="color:#666;font-size:20px;margin:20px 0">
+A delicious AI generated recipe made from your available ingredients.
+</p>
+<div style="display:flex;gap:40px;margin:25px 0;flex-wrap:wrap">
+<div>⏱️ 30 min total</div>
+<div>👥 2 servings</div>
+<div>🔥 450 kcal</div>
+</div>
+<h3 style="margin-top:40px;letter-spacing:2px;color:#777">
+INGREDIENTS
+</h3>
+<table style="width:100%;margin-top:20px;border-collapse:collapse">
+<tr>
+<td style="padding:15px 0;border-bottom:1px solid #ddd">Spinach</td>
+<td style="text-align:right;border-bottom:1px solid #ddd">2 cups</td>
+</tr>
+<tr>
+<td style="padding:15px 0;border-bottom:1px solid #ddd">Garlic</td>
+<td style="text-align:right;border-bottom:1px solid #ddd">4 cloves</td>
+</tr>
+<tr>
+<td style="padding:15px 0;border-bottom:1px solid #ddd">Olive Oil</td>
+<td style="text-align:right;border-bottom:1px solid #ddd">2 tbsp</td>
+</tr>
+</table>
+<div style="margin-top:25px">
+Scale:
+<button class="scale-btn activeScale">2</button>
+<button class="scale-btn">4</button>
+<button class="scale-btn">6</button>
+</div>
+<h3 style="margin-top:50px;letter-spacing:2px;color:#777">
+STEPS
+</h3>
+<div class="step">
+<div class="circle">1</div>
+<div>Wash and prepare all ingredients.</div>
+</div>
+<div class="step">
+<div class="circle">2</div>
+<div>Heat oil and sauté garlic until fragrant.</div>
+</div>
+<div class="step">
+<div class="circle">3</div>
+<div>Add spinach and cook until wilted.</div>
+</div>
+<div class="step">
+<div class="circle">4</div>
+<div>Season well and serve hot.</div>
+</div>
+<button class="btn" style="margin-top:30px">
+❤ Save to My Cookbook
+</button>
+</div>
+</div>
+</div>
+<div id="cookbook" class="page section">
+<div style="
+background:white;
+padding:80px;
+border-radius:24px;
+text-align:center;
+max-width:900px;
+margin:auto">
+<h1 style="font-size:48px;margin-bottom:20px">
+My Cookbook
+</h1>
+<div style="font-size:90px">
+📖</div>
+<h2 style="margin-top:20px">
+No recipes saved yet</h2>
+<p style="color:#666;margin-top:10px;font-size:18px">
+Generate something delicious and hit "Save to My Cookbook".</p>
+<button class="btn"
+onclick="show('generator')"
+style="margin-top:30px">
+Generate Recipe
+</button>
+</div></div>
+<div id="pricing" class="page section">
+<h1>Start Cooking for Free</h1>
+<div class="cards">
+<div class="card"><h2>Free</h2><h1>$0</h1></div>
+<div class="card"><h2>Pro</h2><h1>$9</h1></div>
+<div class="card"><h2>Chef</h2><h1>$29</h1></div></div></div>
+<div id="login" class="page section">
+<div class="card" style="max-width:450px;margin:auto">
+<h1>Welcome Back</h1>
+<input placeholder="Email">
+<input type="password" placeholder="Password">
+<button class="btn" style="width:100%">Login</button></div></div>
+<div class="footer">FlavourFusion AI • Eat Better. Cook Smarter.</div>
+<script>
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+function generateRecipe(){
+let ingredients =
+document.getElementById("ingredients").value;
+if(!ingredients){
+alert("Please enter ingredients");
+return;
+}
+document.getElementById("recipeTitle").innerText =
+ingredients + " Recipe";
+document.getElementById("recipeResult").style.display="block";
+window.scrollTo({
+top:document.getElementById("recipeResult").offsetTop-80,
+behavior:"smooth"
+});
+}
+function openRecipe(title, desc, time, servings, calories, recipe){
+document.getElementById("modalTitle").innerText = title;
+document.getElementById("modalDesc").innerText = desc;
+document.getElementById("modalTime").innerHTML = "⏱️ " + time;
+document.getElementById("modalServe").innerHTML = "👥 " + servings;
+document.getElementById("modalCal").innerHTML = "🔥 " + calories;
+document.getElementById("modalRecipe").textContent = recipe;
+document.getElementById("recipeModal").style.display = "block";
+}
+function closeRecipe(){
+document.getElementById("recipeModal").style.display = "none";
+}
+
+</script>
+<div id="recipeModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:999;overflow:auto;">
+<div style="background:white;max-width:900px;margin:50px auto;padding:40px;border-radius:20px;position:relative;">
+<button onclick="closeRecipe()"s tyle="position:absolute;right:20px;top:20px;border:none;background:none;font-size:30px;cursor:pointer;">×</button>
+<span style="background:#c89c2c;color:white;padding:8px 15px;border-radius:20px;font-size:12px;">FEATURED RECIPE</span>
+<h1 id="modalTitle" style="margin-top:20px;font-size:48px"></h1>
+<p id="modalDesc" style="margin:20px 0;color:#666"></p>
+<div style="display:flex;gap:30px;margin-bottom:30px;flex-wrap:wrap;">
+<div id="modalTime"></div>
+<div id="modalServe"></div>
+<div id="modalCal"></div>
+</div>
+<h3 style="margin-top:20px">Recipe Details</h3>
+<pre id="modalRecipe" style="white-space:pre-wrap;font-size:16px;line-height:1.8;margin-top:20px;font-family:inherit;background:#f8f8f8;padding:20px;border-radius:12px;"></pre>
+</div></div></div></div>
+</body>
+</html>
